@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YASSER TECH TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#000;color:#fff;overflow-x:hidden}
+
+/* SPLASH */
+#splash{
+  position:fixed;inset:0;background:#000;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  z-index:9999;
+}
+#splash img{width:180px;margin-bottom:25px}
+.loader{width:220px;height:4px;background:#222;border-radius:10px;overflow:hidden}
+.loader::after{
+  content:'';display:block;width:40%;height:100%;
+  background:#e50914;animation:load 2s infinite
+}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+#splash p{margin-top:12px;opacity:.7;font-weight:600}
+
+/* HEADER STICKY */
+header{
+  position:sticky;top:0;z-index:1000;
+  display:flex;justify-content:space-between;
+  align-items:center;padding:15px;
+  background:rgba(0,0,0,.85);
+  backdrop-filter:blur(5px);
+}
+.logo{font-size:1.4rem;font-weight:700}
+.logo span{color:#e50914}
+.icons{display:flex;gap:15px}
+.icons button{
+  background:#e50914;border:none;color:#fff;
+  width:36px;height:36px;border-radius:8px;
+  font-size:1.1rem;cursor:pointer
+}
+
+/* FEATURED CAROUSEL */
+.featured{
+  margin-top:10px;
+  overflow:hidden;
+  white-space:nowrap;
+  padding:10px 0;
+}
+.featured .card{
+  display:inline-block;
+  width:200px;
+  margin-right:15px;
+  background:#111;
+  border-radius:12px;
+  vertical-align:top;
+  cursor:pointer;
+  transition:transform .3s;
+}
+.featured .card:hover{transform:scale(1.05)}
+.featured .card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  border-radius:12px
+}
+.featured .info{padding:6px;font-size:.8rem}
+
+/* GRID SECTIONS */
+.section{padding:10px 15px}
+.section h2{margin-bottom:12px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:12px
+}
+.card{background:#111;border-radius:14px;overflow:hidden;cursor:pointer;transition:.3s}
+.card:hover{transform:translateY(-5px) scale(1.03)}
+.card img{width:100%;height:200px;object-fit:cover}
+.card .info{padding:6px;font-size:.8rem;opacity:.9}
+
+/* PLAYER MODAL */
+#player{
+  position:fixed;inset:0;background:rgba(0,0,0,.95);
+  display:none;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:20px;z-index:2000;
+  overflow-y:auto;text-align:center
+}
+#player img{width:200px;border-radius:12px;margin-bottom:15px}
+#player h2{margin-bottom:5px}
+#player p{opacity:.8;margin-bottom:10px}
+#player a{
+  background:#e50914;color:#fff;
+  padding:12px 25px;border-radius:12px;
+  text-decoration:none;margin-top:10px;display:inline-block
+}
+#player button{margin-top:20px;padding:10px 20px;border:none;border-radius:10px;cursor:pointer}
+
+/* SEARCH PAGE */
+#searchPage{
+  position:fixed;inset:0;background:#000;
+  display:none;flex-direction:column;
+  z-index:1500;padding:15px;overflow-y:auto
+}
+#searchPage input{
+  padding:15px;border-radius:12px;
+  border:none;font-size:1rem;margin-bottom:15px
+}
+
+/* TV SHOW IFRAME */
+#tvShow{
+  padding:10px 15px;
+}
+#tvShow iframe{
+  width:100%;
+  height:300px;
+  border:none;
+  border-radius:12px
+}
+
+/* BOTTOM NAV */
+.bottom{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#050505;display:flex;justify-content:space-around;
+  padding:10px 0
+}
+.bottom div{font-size:.75rem;color:#777;text-align:center;cursor:pointer}
+.bottom .active{color:#e50914}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <img src="https://files.catbox.moe/ls21n0.jpeg">
+  <div class="loader"></div>
+  <p>Loading YASSER TECH TV...</p>
+</div>
+
+<!-- SEARCH PAGE -->
+<div id="searchPage">
+  <input type="text" id="searchInput" placeholder="Search movie or TV show..." onkeyup="searchMovie()">
+  <div class="grid" id="searchResults"></div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">YASSER<span>TECH TV</span></div>
+  <div class="icons">
+    <button onclick="openSearch()">🔍</button>
+  </div>
+</header>
+
+<!-- FEATURED CAROUSEL -->
+<div class="featured" id="featuredCarousel"></div>
+
+<!-- MOVIES SECTION -->
+<div class="section" id="moviesSection">
+  <h2>Movies</h2>
+  <div class="grid" id="moviesGrid"></div>
+</div>
+
+<!-- TV SHOW SECTION -->
+<div class="section" id="tvShow">
+  <h2>TV Shows</h2>
+  <iframe src="https://www.rttv.ne/live-stream" allowfullscreen></iframe>
+</div>
+
+<!-- PLAYER MODAL -->
+<div id="player">
+  <img id="playerImg">
+  <h2 id="playerTitle"></h2>
+  <p id="playerInfo"></p>
+  <a id="watchLink" target="_blank">Watch Official</a>
+  <button onclick="closePlayer()">Close</button>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom">
+  <div class="active" onclick="goHome()">🏠<br>Home</div>
+  <div onclick="showMovies()">🎬<br>Movies</div>
+  <div onclick="showTV()">📺<br>TV Shows</div>
+  <div onclick="reloadSplash()">🏁<br>Cover</div>
+</div>
+
+<script>
+const API_KEY = "f6b681ff";
+
+/* SPLASH HIDE & LOAD */
+setTimeout(()=>{
+  document.getElementById("splash").style.display="none";
+  loadFeatured();
+  loadMovies();
+},3000);
+
+/* FEATURED CAROUSEL */
+const featuredTitles = ["Avatar","Minions","John Wick","Money Heist","Fast and Furious"];
+async function loadFeatured(){
+  const container=document.getElementById("featuredCarousel");
+  for(const t of featuredTitles){
+    const res=await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&t=${encodeURIComponent(t)}`);
+    const d=await res.json();
+    if(d.Response==="True"){
+      const div=document.createElement("div");
+      div.className="card";
+      div.innerHTML=`<img src="${d.Poster}"><div class="info">${d.Title}</div>`;
+      div.onclick=()=>playItem(d.imdbID);
+      container.appendChild(div);
+    }
+  }
+  autoScrollCarousel();
+}
+function autoScrollCarousel(){
+  const container=document.getElementById("featuredCarousel");
+  let scroll=0;
+  setInterval(()=>{
+    scroll+=1;
+    if(scroll>container.scrollWidth) scroll=0;
+    container.scrollLeft=scroll;
+  },20);
+}
+
+/* LOAD MOVIES GRID */
+const moviesTitles = ["Avatar","John Wick","Fast and Furious","Minions"];
+async function loadMovies(){
+  const grid=document.getElementById("moviesGrid");
+  grid.innerHTML="";
+  for(const t of moviesTitles){
+    const r=await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&t=${encodeURIComponent(t)}`);
+    const d=await r.json();
+    if(d.Response==="True"){
+      const div=document.createElement("div");
+      div.className="card";
+      div.innerHTML=`<img src="${d.Poster}"><div class="info">${d.Title}</div>`;
+      div.onclick=()=>playItem(d.imdbID);
+      grid.appendChild(div);
+    }
+  }
+}
+
+/* SEARCH */
+function openSearch(){document.getElementById("searchPage").style.display="flex";}
+async function searchMovie(){
+  const q=document.getElementById("searchInput").value;
+  if(q.length<3) return;
+  const res=await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(q)}`);
+  const data=await res.json();
+  const grid=document.getElementById("searchResults");
+  grid.innerHTML="";
+  if(data.Search){
+    data.Search.forEach(i=>{
+      const div=document.createElement("div");
+      div.className="card";
+      div.innerHTML=`<img src="${i.Poster}"><div class="info">${i.Title}</div>`;
+      div.onclick=()=>playItem(i.imdbID);
+      grid.appendChild(div);
+    });
+  }
+}
+
+/* PLAYER MODAL */
+async function playItem(id){
+  document.getElementById("searchPage").style.display="none";
+  const r=await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&i=${id}`);
+  const d=await r.json();
+  document.getElementById("player").style.display="flex";
+  document.getElementById("playerImg").src=d.Poster;
+  document.getElementById("playerTitle").innerText=d.Title;
+  document.getElementById("playerInfo").innerText=d.Year+" • "+d.Genre;
+  document.getElementById("watchLink").href="https://www.google.com/search?q=watch+"+encodeURIComponent(d.Title);
+}
+function closePlayer(){document.getElementById("player").style.display="none";}
+
+/* NAV BUTTONS */
+function showMovies(){
+  document.getElementById("moviesSection").scrollIntoView({behavior:"smooth"});
+}
+function showTV(){
+  document.getElementById("tvShow").scrollIntoView({behavior:"smooth"});
+}
+function goHome(){
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function reloadSplash(){
+  document.getElementById("splash").style.display="flex";
+  window.scrollTo({top:0});
+  setTimeout(()=>{
+    document.getElementById("splash").style.display="none";
+  },3000);
+}
+</script>
+
+</body>
+  </html>
